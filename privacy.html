@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NextUp 개인정보처리방침 (Privacy Policy)</title>
+<link rel="icon" type="image/png" href="icon.png">
 <style>
   :root {
     --bg: #faf9f5; --text: #2c2c2a; --muted: #5f5e5a; --line: #e3e1d9; --card: #ffffff; --accent: #0f6e56;
@@ -33,23 +34,25 @@
 <body>
 <main>
   <h1>NextUp 개인정보처리방침</h1>
-  <p class="meta">시행일: 2026년 11월 25일 · <a href="#english">English version below</a></p>
+  <p class="meta">시행일: 2026년 12월 21일 · <a href="#english">English version below</a></p>
 
   <p>NextUp(이하 "앱")은 Google 캘린더의 다음 일정을 macOS 메뉴 막대와 Windows 작업 표시줄 옆에 보여 주는 데스크톱 앱입니다. 이 방침은 앱이 Google 계정에서 어떤 정보를 받고, 어떻게 쓰고 저장하며, 어떻게 지울 수 있는지 설명합니다.</p>
 
   <h2>1. 앱이 받는 정보</h2>
-  <p>사용자가 Google 계정으로 로그인하고 동의한 경우에만, 아래 권한으로 정보를 받습니다. 모든 권한은 읽기 전용이며, 앱은 일정을 만들거나 바꾸거나 지우지 않습니다.</p>
+  <p>사용자가 Google 계정으로 로그인하고 동의한 경우에만, 아래 권한으로 정보를 받습니다. 모든 권한은 읽기 전용이며, 앱은 일정을 만들거나 바꾸거나 지우지 않습니다. 빈 회의실로 일정을 만들 때도 앱은 Google 캘린더의 일정 만들기 웹 화면을 브라우저로 열 뿐이고, 일정은 사용자가 그 화면에서 직접 저장합니다. 아래 표의 마지막 두 권한은 로그인할 때 요청하지 않고, 사용자가 메뉴의 빈 회의실 기능을 처음 쓸 때 따로 요청합니다.</p>
   <div class="table">
   <table>
     <tr><th>권한</th><th>받는 정보</th><th>쓰는 곳</th></tr>
     <tr><td><code>openid</code>, <code>email</code></td><td>로그인한 Google 계정의 이메일 주소</td><td>메뉴에 어떤 계정으로 로그인했는지 표시</td></tr>
     <tr><td><code>calendar.events.readonly</code></td><td>기본(primary) 캘린더의 일정: 제목, 장소, 시작·종료 시각, 내 참석 응답(필수·선택·거절), Google 캘린더 일정 링크, 화상회의 링크</td><td>다음 일정과 오늘 일정 목록 표시, 일정·회의 링크 열기</td></tr>
+    <tr><td><code>calendar.calendarlist.readonly</code></td><td>캘린더 목록의 모든 항목의 ID와 이름(다른 사람의 캘린더가 포함될 수 있습니다). 앱은 ID가 <code>@resource.calendar.google.com</code>으로 끝나는 회의실 항목만 남기고, 나머지는 메모리에서 바로 버리며 저장하거나 표시하지 않습니다.</td><td>빈 회의실 목록 표시(빈 회의실 기능을 처음 쓸 때 따로 요청)</td></tr>
+    <tr><td><code>calendar.events.freebusy</code></td><td>위 회의실들의 오늘(0시부터 24시까지) 바쁜 시간대. 일정 제목이나 참석자는 받지 않습니다.</td><td>회의실의 빈 시간 계산(빈 회의실 기능을 처음 쓸 때 따로 요청)</td></tr>
   </table>
   </div>
-  <p>일정은 오늘 0시부터 7일 뒤까지의 범위만 받습니다. 앱은 위 정보 외에 사용 기록, 기기 식별자, 위치 등 다른 정보를 수집하지 않으며, 분석·광고·추적 도구를 쓰지 않습니다.</p>
+  <p>일정은 오늘 0시부터 7일 뒤까지의 범위만 받습니다. 위 두 권한을 허용한 뒤 로그인한 동안에는 10초마다 캘린더 목록과 회의실의 바쁜 시간대(오늘 하루만)를 받습니다. 앱은 위 정보 외에 사용 기록, 기기 식별자, 위치 등 다른 정보를 수집하지 않으며, 분석·광고·추적 도구를 쓰지 않습니다.</p>
 
   <h2>2. 정보를 쓰는 목적</h2>
-  <p>받은 정보는 사용자의 컴퓨터 화면에 다음 일정을 보여 주는 데에만 씁니다. 광고, 프로필 작성, 다른 서비스 제공, 신용 평가, AI·머신러닝 모델 학습 등 다른 목적으로 쓰지 않습니다.</p>
+  <p>받은 정보는 사용자의 컴퓨터 화면에 다음 일정을 보여 주고, 빈 회의실을 보여 주며 회의실로 Google 캘린더의 일정 만들기 화면을 여는 데에만 씁니다. 광고, 프로필 작성, 다른 서비스 제공, 신용 평가, AI·머신러닝 모델 학습 등 다른 목적으로 쓰지 않습니다.</p>
 
   <h2>3. 저장 위치</h2>
   <p>앱에는 개발자가 운영하는 서버가 없습니다. 모든 정보는 사용자의 컴퓨터에만 저장됩니다.</p>
@@ -57,6 +60,8 @@
   <table>
     <tr><th>항목</th><th>macOS</th><th>Windows</th></tr>
     <tr><td>로그인 정보(이메일 주소, 액세스 토큰, 갱신 토큰)</td><td>키체인</td><td>자격 증명 관리자</td></tr>
+    <tr><td>허용된 권한 목록(빈 회의실 권한을 허용했는지 확인하기 위함)</td><td>키체인(로그인 정보와 함께)</td><td>자격 증명 관리자(로그인 정보와 함께)</td></tr>
+    <tr><td>회의실 목록과 바쁜 시간대</td><td colspan="2">앱이 실행되는 동안 메모리에만 두며, 디스크에 저장하지 않습니다.</td></tr>
     <tr><td>일정 캐시(오프라인일 때 마지막으로 받은 일정을 보여 주기 위함)</td><td><code>~/Library/Application Support/com.hclee.nextup/events-cache.json</code></td><td><code>%LOCALAPPDATA%\NextUp\events-cache.json</code></td></tr>
   </table>
   </div>
@@ -71,14 +76,15 @@
 
   <h2>5. 전송과 공유</h2>
   <ul>
-    <li>앱은 로그인과 일정 조회를 위해 Google 서버(<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code>)와만 통신합니다.</li>
+    <li>앱은 로그인, 일정 조회, 회의실 조회를 위해 Google 서버(<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code>)와만 통신합니다.</li>
     <li>받은 정보를 개발자나 제3자에게 보내거나, 공유하거나, 판매하지 않습니다.</li>
-    <li>로그인할 때 앱은 Google의 응답을 받기 위해 사용자 컴퓨터 안에서만 접근할 수 있는 주소(<code>127.0.0.1</code>)를 잠시 엽니다. 외부에서는 이 주소에 접근할 수 없습니다.</li>
+    <li>로그인할 때와 빈 회의실 권한을 따로 요청할 때, 앱은 Google의 응답을 받기 위해 사용자 컴퓨터 안에서만 접근할 수 있는 주소(<code>127.0.0.1</code>)를 잠시 엽니다. 외부에서는 이 주소에 접근할 수 없습니다.</li>
   </ul>
 
   <h2>6. 보관 기간과 삭제</h2>
   <ul>
     <li><strong>로그아웃:</strong> 앱 메뉴에서 로그아웃하면, 앱은 Google에 토큰 폐기를 요청하고 컴퓨터에 저장된 로그인 정보를 지웁니다. 오프라인이라 폐기 요청이 실패해도 컴퓨터의 로그인 정보는 지웁니다.</li>
+    <li><strong>회의실 정보:</strong> 로그아웃하면 메모리에 있던 회의실 목록과 바쁜 시간대도 지웁니다. 허용된 권한 목록은 로그인 정보와 함께 지웁니다. 회의실의 캘린더 ID는 앱에 내장되어 있지 않습니다.</li>
     <li><strong>일정 캐시:</strong> 로그아웃해도 일정 캐시 파일은 남아 있고, 다시 로그인해 동기화하면 새 내용으로 바뀝니다. 완전히 지우려면 위 표의 파일 또는 폴더를 삭제하세요. 앱을 삭제할 때도 이 폴더는 자동으로 지워지지 않습니다.</li>
     <li><strong>권한 회수:</strong> <a href="https://myaccount.google.com/connections">Google 계정 → 타사 앱 및 서비스</a>에서 NextUp의 접근 권한을 언제든 회수할 수 있습니다.</li>
   </ul>
@@ -97,23 +103,25 @@
 
   <hr id="english">
   <h1>NextUp Privacy Policy</h1>
-  <p class="meta">Effective date: November 25, 2026</p>
+  <p class="meta">Effective date: December 21, 2026</p>
 
   <p>NextUp (the "App") is a desktop app that shows your next Google Calendar event in the macOS menu bar and next to the Windows taskbar. This policy explains what information the App receives from your Google Account, how it is used and stored, and how you can delete it.</p>
 
   <h2>1. Information the App receives</h2>
-  <p>The App receives information only after you sign in with your Google Account and grant consent, through the scopes below. All scopes are read-only. The App never creates, modifies, or deletes events.</p>
+  <p>The App receives information only after you sign in with your Google Account and grant consent, through the scopes below. All scopes are read-only. The App never creates, modifies, or deletes events. When you create an event for a meeting room, the App only opens Google Calendar's "create event" web page in your browser, and you save the event there yourself. The last two scopes in the table below are not requested at sign-in; they are requested separately the first time you use the free meeting rooms feature in the menu.</p>
   <div class="table">
   <table>
     <tr><th>Scope</th><th>Information</th><th>Used for</th></tr>
     <tr><td><code>openid</code>, <code>email</code></td><td>The email address of the signed-in Google Account</td><td>Showing which account is signed in, in the App menu</td></tr>
     <tr><td><code>calendar.events.readonly</code></td><td>Events on your primary calendar: title, location, start and end time, your attendance response (required, optional, declined), Google Calendar event link, video meeting link</td><td>Showing your next event and today's events, and opening event or meeting links</td></tr>
+    <tr><td><code>calendar.calendarlist.readonly</code></td><td>The ID and name of every entry in your calendar list (which may include other people's calendars). The App keeps only the meeting room entries, whose ID ends with <code>@resource.calendar.google.com</code>, and discards all other entries from memory immediately, without storing or displaying them.</td><td>Showing the list of free meeting rooms (requested separately the first time you use the feature)</td></tr>
+    <tr><td><code>calendar.events.freebusy</code></td><td>The busy time ranges of those rooms for today (midnight to midnight). Event titles and attendees are not received.</td><td>Working out when each room is free (requested separately the first time you use the feature)</td></tr>
   </table>
   </div>
-  <p>Events are fetched only for the period from midnight today to seven days ahead. The App does not collect any other information, such as usage history, device identifiers, or location, and it does not use analytics, advertising, or tracking tools.</p>
+  <p>Events are fetched only for the period from midnight today to seven days ahead. While you are signed in and have granted the two scopes above, the App fetches the calendar list and the rooms' busy times (for today only) every 10 seconds. The App does not collect any other information, such as usage history, device identifiers, or location, and it does not use analytics, advertising, or tracking tools.</p>
 
   <h2>2. How the information is used</h2>
-  <p>The information is used only to display your upcoming events on your own computer. It is not used for advertising, profiling, providing other services, credit decisions, or training AI or machine learning models.</p>
+  <p>The information is used only to display your upcoming events and free meeting rooms on your own computer, and to open Google Calendar's "create event" page for a meeting room. It is not used for advertising, profiling, providing other services, credit decisions, or training AI or machine learning models.</p>
 
   <h2>3. Where the information is stored</h2>
   <p>The App has no developer-operated server. All information is stored only on your computer.</p>
@@ -121,6 +129,8 @@
   <table>
     <tr><th>Item</th><th>macOS</th><th>Windows</th></tr>
     <tr><td>Sign-in information (email address, access token, refresh token)</td><td>Keychain</td><td>Credential Manager</td></tr>
+    <tr><td>List of granted permissions (to know whether the meeting room permissions were granted)</td><td>Keychain (together with the sign-in information)</td><td>Credential Manager (together with the sign-in information)</td></tr>
+    <tr><td>Meeting room list and busy times</td><td colspan="2">Kept in memory only while the App is running and never written to disk.</td></tr>
     <tr><td>Event cache (to show the last fetched events while offline)</td><td><code>~/Library/Application Support/com.hclee.nextup/events-cache.json</code></td><td><code>%LOCALAPPDATA%\NextUp\events-cache.json</code></td></tr>
   </table>
   </div>
@@ -135,14 +145,15 @@
 
   <h2>5. Transfer and sharing</h2>
   <ul>
-    <li>The App communicates only with Google servers (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code>) to sign in and fetch events.</li>
+    <li>The App communicates only with Google servers (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code>) to sign in, fetch events, and look up meeting rooms.</li>
     <li>The App does not send, share, or sell your information to the developer or any third party.</li>
-    <li>During sign-in, the App briefly opens an address reachable only from within your computer (<code>127.0.0.1</code>) to receive Google's response. It cannot be reached from outside.</li>
+    <li>During sign-in and when you separately request the meeting room permissions, the App briefly opens an address reachable only from within your computer (<code>127.0.0.1</code>) to receive Google's response. It cannot be reached from outside.</li>
   </ul>
 
   <h2>6. Retention and deletion</h2>
   <ul>
     <li><strong>Sign out:</strong> When you sign out from the App menu, the App asks Google to revoke its token and deletes the sign-in information stored on your computer. If the revocation request fails because you are offline, the stored sign-in information is still deleted.</li>
+    <li><strong>Meeting room data:</strong> Signing out also clears the meeting room list and busy times from memory, and the list of granted permissions is deleted together with the sign-in information. Meeting room calendar IDs are not built into the App.</li>
     <li><strong>Event cache:</strong> The event cache file remains after you sign out and is replaced when you sign in and sync again. To remove it completely, delete the file or folder listed above. Uninstalling the App does not delete this folder automatically.</li>
     <li><strong>Revoking access:</strong> You can revoke NextUp's access at any time in <a href="https://myaccount.google.com/connections">Google Account → Third-party apps &amp; services</a>.</li>
   </ul>

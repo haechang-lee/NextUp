@@ -6,7 +6,7 @@
 <title>NextUp — 다음 일정을 메뉴 막대에서</title>
 <meta name="description" content="NextUp은 Google 캘린더의 다음 일정을 macOS 메뉴 막대와 Windows 작업 표시줄 옆에 늘 보여 주는 가벼운 데스크톱 앱입니다.">
 <meta property="og:title" content="NextUp">
-<meta property="og:description" content="Google 캘린더의 다음 일정을 메뉴 막대와 작업 표시줄에 늘 보여 주는 데스크톱 앱">
+<meta property="og:description" content="Google 캘린더의 다음 일정을 메뉴 막대와 작업 표시줄에 늘 보여 주고, 빈 회의실도 찾아 주는 데스크톱 앱">
 <meta property="og:image" content="og-image.png">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
@@ -74,6 +74,24 @@ li{margin:4px 0}
 .ev .t{display:flex;gap:6px;align-items:center}
 .ev .s{font-size:12px;color:var(--muted);padding-left:16px}
 .sep{height:1px;background:var(--menu-sep);margin:5px 8px}
+.chev{opacity:.6}
+.mi.open{background:var(--hover);color:#fff}
+.mi.open .chev{opacity:1}
+
+/* 빈 회의실 하위 메뉴 (목업 6절과 같은 배치: 하위 메뉴가 메인 메뉴 왼쪽에 열림) */
+.rooms{display:flex;justify-content:flex-end;align-items:flex-start;padding:4px 12px 0}
+.rooms .menu{margin:0}
+.rooms .menu.main{width:280px}
+.rooms .menu.sub{width:260px;margin-top:88px;margin-right:-6px;position:relative;z-index:1}
+.mi .cap{color:var(--muted);font-size:12px;margin-left:8px}
+.mi .sub{font-variant-numeric:tabular-nums}
+.mi.dim{color:var(--muted)}
+.steps .card h3{font-size:16px}
+.steps .card p{margin:0}
+@media (max-width:640px){
+  .rooms{flex-direction:column-reverse;align-items:flex-end}
+  .rooms .menu.sub{margin:-8px 18px 0 0}
+}
 
 /* Windows 미니 창과 트레이 (구현 MiniWindowView와 같은 값: 불투명도 88%, 테두리 1px, 여백 6·12) */
 .win-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
@@ -185,14 +203,58 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);color:v
       <div class="mi head">다음 일정 · 목 11/26</div>
       <div class="mi ev"><span class="t"><span class="dot">○</span>09:30 스탠드업</span><span class="s">3층 A룸</span></div>
       <div class="sep"></div>
+      <div class="mi open"><span>빈 회의실</span><span class="chev">›</span></div>
+      <div class="sep"></div>
       <div class="mi head">마지막 동기화 14:27</div>
       <div class="mi"><span>새로고침</span><span class="sub">⌘R</span></div>
       <div class="mi"><span>✓ 로그인 시 자동 실행</span></div>
       <div class="mi"><span>로그아웃 (me@…)</span></div>
       <div class="sep"></div>
-      <div class="mi head">NextUp v0.4.0</div>
+      <div class="mi head">NextUp v1.0.0</div>
       <div class="mi"><span>종료</span><span class="sub">⌘Q</span></div>
     </div>
+  </div>
+
+  <h2>빈 회의실 찾기</h2>
+  <p class="note">갑자기 회의가 잡혔을 때 쓸 회의실을 메뉴에서 바로 찾습니다. "빈 회의실 ›"을 열면 Google 캘린더에 추가해 둔 회의실 중 오늘 빈 시간이 있는 곳을 "지금 비어 있음"과 "오늘 나중에"로 나눠 보여 주고, 오른쪽에 가장 빠른 빈 시간을 적습니다. 회의실을 누르면 그 회의실과 시간이 채워진 Google 캘린더의 일정 만들기 화면이 브라우저에서 열립니다. 제목을 적고 저장하면 예약이 끝납니다.</p>
+  <div class="wrap">
+    <div class="bar"><span class="item active"><span class="l1"><span class="dot">○</span>주간회의</span><span class="l2">14:00 · 3층 A룸 · <span class="rem">2시간 54분 후</span></span></span><span class="sys">🔋 Wi-Fi 월 11:06</span></div>
+    <div class="rooms" aria-label="빈 회의실 하위 메뉴 예시">
+      <div class="menu sub">
+        <div class="mi head">지금 비어 있음</div>
+        <div class="mi"><span>2층 세미나실<span class="cap">40명</span></span><span class="sub">오늘 계속</span></div>
+        <div class="mi"><span>3층 B룸<span class="cap">6명</span></span><span class="sub">~11:50</span></div>
+        <div class="mi"><span>5층 대회의실<span class="cap">12명</span></span><span class="sub">오늘 계속</span></div>
+        <div class="sep"></div>
+        <div class="mi head">오늘 나중에</div>
+        <div class="mi"><span>3층 C룸<span class="cap">6명</span></span><span class="sub">11:30–12:00</span></div>
+        <div class="mi"><span>4층 D룸<span class="cap">8명</span></span><span class="sub">12:00–14:00</span></div>
+        <div class="mi"><span>5층 E룸<span class="cap">10명</span></span><span class="sub">17:00부터</span></div>
+        <div class="sep"></div>
+        <div class="mi dim">오늘 빈 시간 없음: 4층 F룸</div>
+        <div class="sep"></div>
+        <div class="mi"><span>Google 캘린더에서 회의실 추가…</span></div>
+        <div class="mi head">11:06에 확인</div>
+      </div>
+      <div class="menu main">
+        <div class="mi head">다음 일정 · 월 12/21</div>
+        <div class="mi ev"><span class="t"><span class="dot">○</span>14:00–15:00 주간회의</span><span class="s">3층 A룸 · 2시간 54분 후</span></div>
+        <div class="sep"></div>
+        <div class="mi open"><span>빈 회의실</span><span class="chev">›</span></div>
+        <div class="sep"></div>
+        <div class="mi head">마지막 동기화 11:06</div>
+        <div class="mi"><span>새로고침</span><span class="sub">⌘R</span></div>
+        <div class="mi"><span>로그아웃 (me@…)</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px">"~11:50"은 지금부터 11:50까지, "17:00부터"는 그때부터 오늘 끝까지, "오늘 계속"은 지금부터 오늘 끝까지 비어 있다는 뜻입니다. 빈 시간은 10초마다 다시 확인합니다. Windows 트레이 메뉴에도 같은 하위 메뉴가 있습니다.</p>
+
+  <h3 style="margin-top:24px">처음 쓸 때</h3>
+  <div class="req steps">
+    <div class="card"><h3>1. 회의실 추가</h3><p class="note">Google 캘린더 웹의 왼쪽 "다른 캘린더" 옆 + → "리소스 찾아보기"에서 건물을 펼쳐 쓸 회의실에 체크합니다. NextUp은 여기서 추가한 회의실만 보여 줍니다.</p></div>
+    <div class="card"><h3>2. 권한 허용</h3><p class="note">"빈 회의실 ›" → "회의실 보기 허용…"을 누르고 브라우저에서 두 권한(캘린더 목록 읽기, 빈 시간 보기)을 허용합니다. 처음 한 번만 하면 됩니다.</p></div>
+    <div class="card"><h3>3. 예약</h3><p class="note">회의실을 누르면 가장 빠른 빈 시간부터 30분(빈 시간이 더 짧으면 끝날 때까지)이 채워진 일정 만들기 화면이 열립니다. 제목을 적고 저장합니다.</p></div>
   </div>
 
   <h2>Windows에서도</h2>
@@ -256,15 +318,15 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);color:v
   <p class="note" style="margin-top:12px">Google의 앱 검증이 끝나기 전에는 처음 로그인할 때 "Google에서 확인하지 않은 앱" 화면이 나올 수 있습니다. "고급"을 누른 뒤 아래에 나오는 이동 링크를 눌러 계속합니다.</p>
 
   <h2>Google 계정과 개인정보</h2>
-  <p>NextUp은 Google 계정으로 로그인해 캘린더 일정을 <b>읽기만</b> 합니다. 일정을 만들거나 바꾸지 않습니다. 받은 정보는 사용자의 컴퓨터에만 저장되고, 개발자의 서버를 포함해 Google 외의 어떤 곳으로도 보내지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p>
+  <p>NextUp은 Google 계정으로 로그인해 캘린더 일정을 <b>읽기만</b> 합니다. 일정을 만들거나 바꾸지 않습니다(빈 회의실로 일정을 만들 때도 Google 캘린더 웹 화면을 열 뿐입니다). 받은 정보는 사용자의 컴퓨터에만 저장되고, 개발자의 서버를 포함해 Google 외의 어떤 곳으로도 보내지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p>
 
   <h2>오픈소스 라이선스</h2>
   <p class="note">Windows 미니 창은 <a href="https://github.com/orioncactus/pretendard">Pretendard</a> 글꼴을 실행 파일에 넣어 씁니다. Pretendard는 SIL Open Font License 1.1로 배포됩니다.</p>
 
   <section class="en">
     <h2>About (English)</h2>
-    <p>NextUp is a lightweight desktop app that keeps your next Google Calendar event, or the one in progress, in the macOS menu bar and next to the Windows taskbar. It shows the title, location, and time remaining until the event starts or ends, and marks upcoming, imminent, in-progress, and optional events at a glance. Click it to see today's events and open an event in Google Calendar or join its video meeting. On Windows, a tray icon shows the time remaining as a number and a small always-on-top window shows the same two lines.</p>
-    <p>NextUp only reads your calendar. Your data stays on your computer and is never sent anywhere other than Google. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    <p>NextUp is a lightweight desktop app that keeps your next Google Calendar event, or the one in progress, in the macOS menu bar and next to the Windows taskbar. It shows the title, location, and time remaining until the event starts or ends, and marks upcoming, imminent, in-progress, and optional events at a glance. Click it to see today's events and open an event in Google Calendar or join its video meeting. The "Free meeting rooms" submenu lists the meeting rooms you have added in Google Calendar, split into "Free now" and "Later today" with each room's earliest free time today; clicking a room opens Google Calendar's "create event" page in your browser with that room and a 30-minute slot filled in, and you save the event there. The first time you use this feature, the App asks separately for two more read-only permissions (the calendar list and free/busy times). Add rooms first in Google Calendar under "Other calendars" → "Browse resources". On Windows, a tray icon shows the time remaining as a number and a small always-on-top window shows the same two lines.</p>
+    <p>NextUp only reads your calendar. It never creates or changes events; for a room, it only opens the Google Calendar web page. Your data stays on your computer and is never sent anywhere other than Google. See the <a href="privacy.html">Privacy Policy</a>.</p>
     <h3>Install</h3>
     <p>Downloads are on <a href="https://github.com/haechang-lee/NextUp/releases">GitHub Releases</a>, and the command and link below always get the latest version.</p>
     <p><b>macOS 13 or later (Apple Silicon):</b> run this command in Terminal to install NextUp into the Applications folder.</p>
